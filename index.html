@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Shweta (Judy) — Our 2026 Story</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFF9F5',
+            cream: '#FAF1EB',
+            blush: {
+              light: '#F7DFE3',
+              DEFAULT: '#E8B4BC',
+              deep: '#D48C9E',
+              dark: '#B85C70',
+            },
+            gold: {
+              light: '#E8D5B0',
+              DEFAULT: '#C9A86A',
+              dark: '#A8874A',
+            },
+            espresso: {
+              DEFAULT: '#3B2B30',
+              soft: '#6A565C',
+              muted: '#9A868C',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFF9F5;
+      color: #3B2B30;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Canvas */
+    #petalsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Wax Seal Envelope Styling */
+    .envelope-wrap {
+      perspective: 1200px;
+    }
+    .envelope-card {
+      background: linear-gradient(145deg, #FFFDFB 0%, #F7EDE6 100%);
+      border: 1px solid rgba(201, 168, 106, 0.35);
+      box-shadow:
+        0 20px 50px -15px rgba(106, 70, 78, 0.2),
+        0 4px 14px rgba(201, 168, 106, 0.12);
+      position: relative;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+    }
+    .envelope-card:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 28px 60px -16px rgba(106, 70, 78, 0.26),
+        0 6px 20px rgba(201, 168, 106, 0.18);
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55%;
+      background: linear-gradient(180deg, #F3E4DB 0%, #F9EFE9 100%);
+      clip-path: polygon(0 0, 50% 92%, 100% 0);
+      border-bottom: 1px solid rgba(201, 168, 106, 0.2);
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2;
+    }
+    .envelope-opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+    .wax-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #E08F9F 0%, #B85C70 60%, #8E3F52 100%);
+      box-shadow:
+        0 6px 18px rgba(142, 63, 82, 0.45),
+        inset 0 2px 6px rgba(255, 225, 230, 0.45),
+        inset 0 -3px 8px rgba(70, 20, 32, 0.4);
+      border: 2px solid rgba(255, 230, 235, 0.35);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+    .wax-seal:hover {
+      transform: scale(1.08) rotate(-4deg);
+    }
+    .envelope-opened .wax-seal {
+      opacity: 0;
+      transform: scale(0.75);
+      pointer-events: none;
+    }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .float-slow {
+      animation: softFloat 5.5s ease-in-out infinite;
+    }
+
+    /* Polaroid Cards */
+    .polaroid {
+      background: #FFFFFF;
+      padding: 14px 14px 22px 14px;
+      border-radius: 4px;
+      box-shadow:
+        0 14px 34px -10px rgba(59, 43, 48, 0.14),
+        0 2px 8px rgba(59, 43, 48, 0.06);
+      border: 1px solid rgba(201, 168, 106, 0.18);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.02) !important;
+      box-shadow:
+        0 24px 48px -12px rgba(59, 43, 48, 0.2),
+        0 4px 14px rgba(212, 140, 158, 0.18);
+      z-index: 10;
+    }
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 84px;
+      height: 22px;
+      background: rgba(232, 180, 188, 0.52);
+      border-left: 1px dashed rgba(255, 255, 255, 0.7);
+      border-right: 1px dashed rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(2px);
+      z-index: 3;
+      box-shadow: 0 2px 6px rgba(59, 43, 48, 0.06);
+    }
+
+    /* 3D Flip Cards */
+    .flip-card {
+      perspective: 1100px;
+      height: 220px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .flip-card-front {
+      background: linear-gradient(155deg, #FFFFFF 0%, #FDF2F4 100%);
+      border: 1px solid rgba(212, 140, 158, 0.35);
+      box-shadow: 0 12px 28px -12px rgba(106, 70, 78, 0.14);
+    }
+    .flip-card-back {
+      background: linear-gradient(155deg, #FFFDF9 0%, #FAF0E2 100%);
+      border: 1px solid rgba(201, 168, 106, 0.45);
+      box-shadow: 0 14px 32px -12px rgba(168, 135, 74, 0.22);
+      transform: rotateY(180deg);
+    }
+
+    /* Stationery Paper Love Letter */
+    .letter-paper {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 31px,
+          rgba(201, 168, 106, 0.08) 32px
+        ),
+        linear-gradient(180deg, #FFFDFB 0%, #FCF6F0 100%);
+      border: 1px solid rgba(201, 168, 106, 0.38);
+      box-shadow:
+        0 26px 65px -20px rgba(59, 43, 48, 0.16),
+        0 0 0 8px rgba(255, 255, 255, 0.65),
+        0 0 0 9px rgba(201, 168, 106, 0.2);
+      position: relative;
+    }
+
+    /* Jar Shake Animation */
+    @keyframes jarShake {
+      0%, 100% { transform: rotate(0deg); }
+      18% { transform: rotate(-6deg) translateY(-2px); }
+      36% { transform: rotate(6deg) translateY(-3px); }
+      54% { transform: rotate(-4deg) translateY(-1px); }
+      72% { transform: rotate(4deg); }
+      88% { transform: rotate(-2deg); }
+    }
+    .jar-shake {
+      animation: jarShake 0.65s ease-in-out;
+    }
+
+    @keyframes notePop {
+      0% { opacity: 0; transform: translateY(16px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .note-pop {
+      animation: notePop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Floating Hearts Burst */
+    @keyframes heartFloatUp {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.8) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.35) rotate(var(--rot));
+      }
+    }
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: heartFloatUp var(--dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF9F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E8B4BC;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush-light selection:text-espresso">
+
+  <!-- Drifting Petals / Glowing Dust Canvas -->
+  <canvas id="petalsCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Ambient Sound Toggle (Web Audio API Chime, Muted by Default) -->
+  <button
+    id="audioToggle"
+    type="button"
+    aria-label="Toggle ambient music box chimes"
+    class="fixed top-4 right-4 z-40 flex items-center gap-2 rounded-full bg-white/80 backdrop-blur-md border border-gold/30 px-4 py-2 text-xs font-medium text-espresso shadow-md hover:bg-white transition-all active:scale-95"
+  >
+    <span id="audioIcon" class="text-sm">🔇</span>
+    <span id="audioLabel" class="hidden sm:inline">Soft Chimes</span>
+  </button>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10">
+
+    <!-- =========================================================
+         SECTION 1: OPENING ENVELOPE / HERO REVEAL
+    ========================================================== -->
+    <section id="hero" class="min-h-screen flex flex-col items-center justify-center px-5 py-16 text-center">
+      <div class="max-w-2xl w-full mx-auto">
+        <p class="text-xs uppercase tracking-[0.28em] text-gold-dark font-medium mb-4 reveal visible">
+          🦊 Nick &amp; Judy 🐰 — Our 2026 Story
+        </p>
+
+        <h1 class="font-serif text-4xl sm:text-6xl font-semibold text-espresso leading-tight mb-4 reveal visible">
+          For <span id="heroHerName" class="text-blush-dark italic font-normal">Judy</span>,
+        </h1>
+
+        <p id="heroSubtitle" class="font-serif italic text-lg sm:text-2xl text-espresso-soft max-w-xl mx-auto mb-12 reveal visible">
+          Before 2026 ends, I wanted to freeze a few moments of us in time.
+        </p>
+
+        <!-- Interactive Sealed Wax-Stamp Envelope -->
+        <div class="envelope-wrap flex justify-center mb-10 float-slow">
+          <div id="envelopeCard" class="envelope-card w-full max-w-sm h-56 sm:h-60 rounded-xl flex flex-col items-center justify-end pb-7 px-6 cursor-pointer select-none">
+            <div class="envelope-flap"></div>
+
+            <!-- Centered Wax Seal Button -->
+            <button
+              id="waxSealBtn"
+              type="button"
+              aria-label="Break wax seal and open letter"
+              class="wax-seal absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center text-white"
+            >
+              <svg class="w-7 h-7 opacity-90" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </button>
+
+            <div class="relative z-1 text-center">
+              <p class="font-script text-2xl text-espresso mb-0.5">For my favorite person, Judy (Shweta)</p>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-espresso-muted">Open when you're ready to smile</p>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="openLetterBtn"
+          type="button"
+          class="inline-flex items-center gap-2.5 rounded-full bg-blush-dark text-white px-8 py-3.5 text-sm font-medium tracking-wide shadow-lg shadow-blush-dark/25 hover:bg-[#a65a6d] hover:shadow-xl transition-all active:scale-95"
+        >
+          <span>Open Your 2026 Letter</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: POLAROID TIMELINE ("OUR 2026 CHAPTERS")
+    ========================================================== -->
+    <section id="timeline" class="py-20 sm:py-28 px-5">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <p class="text-xs uppercase tracking-[0.25em] text-gold-dark font-medium mb-2">Looking Back</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso mb-4">Our 2026 Chapters</h2>
+          <p class="text-sm sm:text-base text-espresso-soft max-w-md mx-auto">
+            A few of my favorite snapshots from the year we shared. Tap any polaroid to read the full memory.
+          </p>
+        </div>
+
+        <!-- Timeline Wrapper -->
+        <div class="relative">
+          <!-- Center Vertical Line (Desktop) / Left Line (Mobile) -->
+          <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-gold/50 to-transparent md:-translate-x-1/2"></div>
+
+          <div id="timelineContainer" class="space-y-12 md:space-y-16">
+            <!-- Populated dynamically via JS from CONFIG.memories -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: FLIP CARDS ("LITTLE THINGS I ADORE")
+    ========================================================== -->
+    <section id="reasons" class="py-20 sm:py-28 px-5 bg-cream/60 border-y border-gold/15">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="text-xs uppercase tracking-[0.25em] text-gold-dark font-medium mb-2">Just Because</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso mb-4">
+            Things I Adore About You, Judy
+          </h2>
+          <p class="text-sm sm:text-base text-espresso-soft max-w-md mx-auto mb-5">
+            It’s never just the big milestones. It’s all the tiny things you don’t even notice you do.
+          </p>
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/85 border border-blush/40 px-4 py-1.5 text-xs font-medium text-espresso-soft shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-blush-deep"></span>
+            <span id="flipCounter">Flipped 0 of 4</span>
+          </div>
+        </div>
+
+        <div id="flipCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto reveal">
+          <!-- Populated dynamically via JS from CONFIG.reasons -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: THE LOVE LETTER ("A LETTER BEFORE MIDNIGHT")
+    ========================================================== -->
+    <section id="letter" class="py-20 sm:py-28 px-5">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-10 reveal">
+          <p class="text-xs uppercase tracking-[0.25em] text-gold-dark font-medium mb-2">From My Heart</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso">A Letter Before Midnight</h2>
+        </div>
+
+        <article class="letter-paper rounded-2xl p-7 sm:p-12 md:p-14 reveal">
+          <!-- Subtle Corner Flourish -->
+          <div class="flex items-center justify-between text-gold/70 mb-8 text-xs tracking-[0.2em] uppercase">
+            <span>December 2026</span>
+            <span>✦</span>
+          </div>
+
+          <p id="letterSalutation" class="font-script text-3xl sm:text-4xl text-espresso mb-7">
+            My Dearest Carrots 🥕,
+          </p>
+
+          <div id="letterBody" class="space-y-5 font-serif text-lg sm:text-xl leading-relaxed text-espresso/90">
+            <!-- Populated dynamically via JS from CONFIG.letterParagraphs -->
+          </div>
+
+          <div class="mt-10 pt-6 border-t border-gold/25 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p id="letterClosing" class="font-serif italic text-espresso-soft mb-1">Forever yours,</p>
+              <p id="letterSignature" class="font-script text-3xl sm:text-4xl text-blush-dark">Yuvraj (Nick)</p>
+            </div>
+            <button
+              id="slowRevealBtn"
+              type="button"
+              class="self-start sm:self-auto text-xs uppercase tracking-[0.18em] text-gold-dark hover:text-espresso border border-gold/40 rounded-full px-4 py-2 transition-colors"
+            >
+              Replay gentle reveal
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: 2027 PROMISE JAR
+    ========================================================== -->
+    <section id="promises" class="py-20 sm:py-28 px-5 bg-cream/60 border-y border-gold/15">
+      <div class="max-w-xl mx-auto text-center">
+        <div class="mb-10 reveal">
+          <p class="text-xs uppercase tracking-[0.25em] text-gold-dark font-medium mb-2">Looking Ahead</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso mb-4">Our 2027 Promise Jar</h2>
+          <p class="text-sm sm:text-base text-espresso-soft">
+            Whenever you want a glimpse of what’s waiting for us next year, pull a note from the jar.
+          </p>
+        </div>
+
+        <!-- Cute Illustrated Glass Jar SVG -->
+        <div class="flex justify-center mb-8 reveal">
+          <div id="promiseJar" class="w-40 h-48 cursor-pointer select-none transition-transform hover:scale-105" title="Tap to pick a promise">
+            <svg viewBox="0 0 180 220" class="w-full h-full drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Jar Lid -->
+              <rect x="52" y="14" width="76" height="18" rx="6" fill="#C9A86A" stroke="#A8874A" stroke-width="2"/>
+              <rect x="58" y="32" width="64" height="10" rx="3" fill="#E8D5B0"/>
+              <!-- Twine Ribbon -->
+              <path d="M56 38 Q90 46 124 38" stroke="#D48C9E" stroke-width="3" stroke-linecap="round"/>
+              <!-- Glass Jar Body -->
+              <path d="M56 42 C56 42 28 60 28 96 L28 182 C28 198 42 208 60 208 L120 208 C138 208 152 198 152 182 L152 96 C152 60 124 42 124 42 Z"
+                    fill="rgba(255, 255, 255, 0.72)" stroke="rgba(201, 168, 106, 0.65)" stroke-width="2.5"/>
+              <!-- Folded Notes Inside -->
+              <rect x="44" y="158" width="38" height="24" rx="4" transform="rotate(-12 44 158)" fill="#F7E4E8" stroke="#E8B4BC"/>
+              <rect x="86" y="162" width="40" height="22" rx="4" transform="rotate(8 86 162)" fill="#FAF0E2" stroke="#E8D5B0"/>
+              <rect x="64" y="138" width="42" height="24" rx="4" transform="rotate(-5 64 138)" fill="#FFFDFB" stroke="#E8B4BC"/>
+              <rect x="46" y="128" width="36" height="20" rx="4" transform="rotate(14 46 128)" fill="#F9E8EC" stroke="#D48C9E"/>
+              <rect x="92" y="126" width="38" height="20" rx="4" transform="rotate(-10 92 126)" fill="#FFF4E0" stroke="#C9A86A"/>
+              <!-- Little Hearts -->
+              <text x="82" y="114" font-size="14" fill="#D48C9E">♥</text>
+              <text x="58" y="102" font-size="10" fill="#C9A86A">✦</text>
+              <text x="114" y="106" font-size="10" fill="#E8B4BC">♥</text>
+              <!-- Glass Highlight -->
+              <path d="M44 92 L44 176" stroke="rgba(255,255,255,0.9)" stroke-width="5" stroke-linecap="round"/>
+              <!-- Jar Label -->
+              <rect x="52" y="76" width="76" height="32" rx="6" fill="#FFF9F5" stroke="#E8D5B0" stroke-width="1.5"/>
+              <text x="90" y="96" text-anchor="middle" font-family="Dancing Script, cursive" font-size="15" fill="#3B2B30">2027</text>
+            </svg>
+          </div>
+        </div>
+
+        <button
+          id="pickPromiseBtn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full bg-gold-dark text-white px-7 py-3 text-sm font-medium shadow-md hover:bg-[#96773d] transition-all active:scale-95 mb-7"
+        >
+          <span>Pick a 2027 Promise</span>
+          <span>✦</span>
+        </button>
+
+        <!-- Revealed Folded Note -->
+        <div id="promiseNoteCard" class="hidden max-w-md mx-auto rounded-2xl bg-white/95 border border-gold/40 p-6 shadow-xl shadow-gold/10 text-center">
+          <p id="promiseIndex" class="text-[11px] uppercase tracking-[0.2em] text-gold-dark mb-2">Promise 1 of 7</p>
+          <p id="promiseText" class="font-serif italic text-xl sm:text-2xl text-espresso leading-snug"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: CLOSING & SEND A HUG
+    ========================================================== -->
+    <section id="closing" class="py-24 sm:py-32 px-5 text-center">
+      <div class="max-w-xl mx-auto reveal">
+        <p class="font-script text-3xl text-blush-dark mb-4">Always &amp; Forever</p>
+        <h2 id="closingNote" class="font-serif text-3xl sm:text-5xl font-semibold text-espresso leading-tight mb-8">
+          Here’s to 2026, and every year after this. I love you, Judy.
+        </h2>
+
+        <button
+          id="hugBtn"
+          type="button"
+          class="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-blush-dark to-[#c97288] text-white px-9 py-4 text-sm sm:text-base font-medium shadow-lg shadow-blush-dark/30 hover:shadow-xl hover:scale-105 transition-all active:scale-95"
+        >
+          <span>Send Judy a Huge Hug</span>
+          <span class="text-lg">🤗</span>
+        </button>
+
+        <p id="hugMessage" class="mt-6 font-serif italic text-lg text-blush-dark opacity-0 transition-opacity duration-500 min-h-[28px]">
+          Sending the biggest hug to my Judy! — Love, Nick
+        </p>
+
+        <footer class="mt-16 pt-8 border-t border-gold/20 text-xs text-espresso-muted tracking-wide">
+          Made with all my love for Shweta (Judy) • Nick &amp; Judy 2026
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Polaroid Memory Modal / Lightbox -->
+  <div id="memoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm">
+    <div id="memoryModalContent" class="relative w-full max-w-md bg-white rounded-2xl p-5 sm:p-6 shadow-2xl border border-gold/30 transform scale-95 opacity-0 transition-all duration-300">
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Close memory"
+        class="absolute top-3 right-3 w-8 h-8 rounded-full bg-cream text-espresso hover:bg-blush-light flex items-center justify-center transition-colors"
+      >
+        ✕
+      </button>
+
+      <div id="modalPhotoFrame" class="w-full h-56 sm:h-64 rounded-xl overflow-hidden mb-5"></div>
+      <p id="modalDate" class="text-[11px] uppercase tracking-[0.22em] text-gold-dark font-medium mb-1"></p>
+      <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mb-2"></h3>
+      <p id="modalNote" class="text-sm sm:text-base text-espresso-soft leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       EASY CUSTOMIZATION CONFIG & INTERACTIVE SCRIPT
+  ========================================================== -->
+  <script>
+    const CONFIG = {
+      herName: "Shweta (Judy)",
+      yourName: "Yuvraj (Nick)",
+      heroSubtitle: "Before 2026 ends, I wanted to freeze a few moments of us in time.",
+      closingNote: "Here’s to 2026, and every year after this. I love you, Judy.",
+      hugConfirmation: "Sending the biggest hug to my Judy! — Love, Nick",
+
+      memories: [
+        {
+          id: "cybage",
+          date: "May 11, 2026",
+          title: "Finally Under the Same Roof",
+          caption: "The day you joined Cybage. Working under the same roof felt so dreamy, and somehow it's our real life now.",
+          expandedNote: "Still feels surreal that we went from talking about it to actually sharing the same office building every day. Seeing you at Cybage honestly turns even the busiest workday into something I look forward to.",
+          tilt: "-2.5deg",
+          imageUrl: "cybage.png",
+          gradient: "linear-gradient(135deg, #FCE4E8 0%, #F5D5CB 100%)",
+          icon: "🏢"
+        },
+        {
+          id: "birthday",
+          date: "July 26, 2026",
+          title: "My Sweetest Birthday Surprise",
+          caption: "The way you planned every little birthday surprise made my whole day unforgettable.",
+          expandedNote: "I don't think you'll ever fully realize how much your effort meant to me. Every detail, every smile, every sweet gesture reminded me just how lucky I am to be your Nick.",
+          tilt: "2deg",
+          imageUrl: "birthday.png",
+          gradient: "linear-gradient(135deg, #FAF0E2 0%, #F3D9DE 100%)",
+          icon: "🎂"
+        },
+        {
+          id: "everyday",
+          date: "Every Single Day",
+          title: "Everyday Fun & Laughter",
+          caption: "From random laughs to sunset walks, every ordinary day turns into my favorite memory with you.",
+          expandedNote: "No matter how random or hectic the day is, being around you makes everything instantly better. You're effortlessly my favorite part of every single day.",
+          tilt: "-1.8deg",
+          imageUrl: "everyday.png",
+          gradient: "linear-gradient(135deg, #EDE4EC 0%, #F7E1E6 100%)",
+          icon: "✨"
+        },
+        {
+          id: "fights",
+          date: "Always & Forever",
+          title: "Our Classic Fights",
+          caption: "Because no love story is complete without dramatic pouts, silly arguments, and the sweetest make-ups.",
+          expandedNote: "Let's be honest, what would Nick & Judy be without a little drama? Even when we're being stubborn, I still love us—because we always come back stronger.",
+          tilt: "2.2deg",
+          imageUrl: "fights.png",
+          gradient: "linear-gradient(135deg, #FBF0DF 0%, #F4D5D9 100%)",
+          icon: "🔥"
+        }
+      ],
+
+      reasons: [
+        {
+          front: "May 11 Magic",
+          hint: "Tap to flip",
+          back: "Seeing you at Cybage still makes every single workday feel dreamy and light."
+        },
+        {
+          front: "Your Thoughtfulness",
+          hint: "Tap to flip",
+          back: "The way you planned my July 26 birthday surprises showed me how deeply you care."
+        },
+        {
+          front: "Our Daily Fun",
+          hint: "Tap to flip",
+          back: "You turn the most ordinary weekdays into memories I never want to forget."
+        },
+        {
+          front: "Even Our Fights",
+          hint: "Tap to flip",
+          back: "Because even when we argue and pout, there's nobody else I'd rather make up with."
+        }
+      ],
+
+      letterParagraphs: [
+        "As 2026 slowly comes to an end, I found myself looking back at all the moments that made this year unforgettable—and somehow, every single favorite memory leads straight back to you, Carrots 🥕.",
+        "I still smile thinking about May 11th when you joined Cybage. Working under the same roof felt like such a distant dream for so long, and somehow it became our real life. Just knowing you’re right there makes every ordinary workday feel a little lighter and a lot more special.",
+        "And thank you—truly, from the bottom of my heart—for the sweet July 26 birthday surprises you planned for me. You made me feel so deeply loved, seen, and cared for in a way I’ll always treasure.",
+        "Every single day with you is pure fun. And yes, last but definitely not least, our classic fights will always be a signature part of our story too—because no matter how dramatic or silly they get, we always find our way back to each other stronger than before.",
+        "I can’t wait to step into 2027 with you by my side—more laughs, more office breaks, more memories, and always being your Nick to your Carrots 🥕."
+      ],
+
+      promises: [
+        "A vacation together",
+        "Better money-making ideas",
+        "Better dressing",
+        "A healthy life",
+        "A mountain trip",
+        "Attending a concert together",
+        "Making a reel with her (awaited since very long!)"
+      ]
+    };
+
+    document.getElementById('heroHerName').textContent = CONFIG.herName;
+    document.getElementById('heroSubtitle').textContent = CONFIG.heroSubtitle;
+    document.getElementById('letterSalutation').textContent = `My Dearest Carrots 🥕,`;
+    document.getElementById('letterSignature').textContent = CONFIG.yourName;
+    document.getElementById('closingNote').textContent = CONFIG.closingNote;
+    document.getElementById('hugMessage').textContent = CONFIG.hugConfirmation;
+
+    function createPhotoHTML(mem) {
+      if (mem.imageUrl) {
+        return `<img src="${mem.imageUrl}" alt="${mem.title}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden w-full h-full flex-col items-center justify-center text-center p-4" style="background: ${mem.gradient};">
+                  <span class="text-3xl mb-2">${mem.icon}</span>
+                  <span class="text-xs uppercase tracking-widest text-espresso-soft/80">Add your photo here</span>
+                </div>`;
+      }
+      return `<div class="w-full h-full flex flex-col items-center justify-center text-center p-4" style="background: ${mem.gradient};">
+                <span class="text-4xl mb-2 drop-shadow-sm">${mem.icon}</span>
+                <span class="text-[11px] uppercase tracking-[0.2em] text-espresso-soft/85 font-medium">Add your photo here</span>
+              </div>`;
+    }
+
+    const timelineContainer = document.getElementById('timelineContainer');
+    CONFIG.memories.forEach((mem, idx) => {
+      const isRight = idx % 2 === 1;
+      const item = document.createElement('div');
+      item.className = `relative flex flex-col md:flex-row items-start md:items-center reveal`;
+
+      item.innerHTML = `
+        <div class="absolute left-5 md:left-1/2 top-8 md:top-1/2 w-3.5 h-3.5 rounded-full bg-blush-dark border-2 border-ivory shadow -translate-x-1/2 md:-translate-y-1/2 z-10"></div>
+        <div class="w-full pl-12 md:pl-0 md:w-1/2 ${isRight ? 'md:ml-auto md:pl-12' : 'md:pr-12'}">
+          <div class="polaroid max-w-sm ${isRight ? '' : 'md:ml-auto'}" style="transform: rotate(${mem.tilt});" data-index="${idx}">
+            <div class="washi-tape"></div>
+            <div class="w-full h-52 sm:h-56 overflow-hidden rounded-[2px] mb-3.5">
+              ${createPhotoHTML(mem)}
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-gold-dark font-medium mb-1">${mem.date}</p>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso leading-snug mb-1">${mem.title}</h3>
+            <p class="text-xs sm:text-sm text-espresso-soft leading-relaxed">${mem.caption}</p>
+          </div>
+        </div>
+      `;
+      timelineContainer.appendChild(item);
+    });
+
+    const flipCardsGrid = document.getElementById('flipCardsGrid');
+    const flippedSet = new Set();
+    const flipCounterEl = document.getElementById('flipCounter');
+
+    CONFIG.reasons.forEach((reason, idx) => {
+      const card = document.createElement('div');
+      card.className = 'flip-card';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Flip card ${idx + 1}`);
+      card.innerHTML = `
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <span class="text-blush-dark text-xl mb-2">♥</span>
+            <p class="font-serif text-2xl font-semibold text-espresso mb-1">${reason.front}</p>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-espresso-muted">${reason.hint}</p>
+          </div>
+          <div class="flip-card-back">
+            <span class="text-gold-dark text-sm mb-2">✦</span>
+            <p class="font-serif italic text-lg sm:text-xl text-espresso leading-relaxed">${reason.back}</p>
+          </div>
+        </div>
+      `;
+
+      const toggleFlip = () => {
+        card.classList.toggle('flipped');
+        if (card.classList.contains('flipped')) {
+          flippedSet.add(idx);
+          playSoftChime(idx);
+        }
+        flipCounterEl.textContent = `Flipped ${flippedSet.size} of ${CONFIG.reasons.length}`;
+      };
+
+      card.addEventListener('click', toggleFlip);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFlip();
+        }
+      });
+
+      flipCardsGrid.appendChild(card);
+    });
+
+    const letterBody = document.getElementById('letterBody');
+    function renderLetter(withReveal = false) {
+      letterBody.innerHTML = '';
+      CONFIG.letterParagraphs.forEach((text, i) => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        if (withReveal) {
+          p.style.opacity = '0';
+          p.style.transform = 'translateY(10px)';
+          p.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+          setTimeout(() => {
+            p.style.opacity = '1';
+            p.style.transform = 'translateY(0)';
+          }, 260 * (i + 1));
+        }
+        letterBody.appendChild(p);
+      });
+    }
+    renderLetter(false);
+
+    document.getElementById('slowRevealBtn').addEventListener('click', () => {
+      renderLetter(true);
+    });
+
+    const envelopeCard = document.getElementById('envelopeCard');
+    const waxSealBtn = document.getElementById('waxSealBtn');
+    const openLetterBtn = document.getElementById('openLetterBtn');
+
+    function openEnvelopeAndScroll() {
+      envelopeCard.classList.add('envelope-opened');
+      playSoftChime(2);
+      setTimeout(() => {
+        document.getElementById('timeline').scrollIntoView({ behavior: 'smooth' });
+      }, 550);
+    }
+
+    waxSealBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openEnvelopeAndScroll();
+    });
+    envelopeCard.addEventListener('click', openEnvelopeAndScroll);
+    openLetterBtn.addEventListener('click', openEnvelopeAndScroll);
+
+    const memoryModal = document.getElementById('memoryModal');
+    const memoryModalContent = document.getElementById('memoryModalContent');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    timelineContainer.addEventListener('click', (e) => {
+      const card = e.target.closest('.polaroid');
+      if (!card) return;
+      const mem = CONFIG.memories[Number(card.dataset.index)];
+
+      document.getElementById('modalPhotoFrame').innerHTML = createPhotoHTML(mem);
+      document.getElementById('modalDate').textContent = mem.date;
+      document.getElementById('modalTitle').textContent = mem.title;
+      document.getElementById('modalNote').textContent = mem.expandedNote;
+
+      memoryModal.classList.remove('hidden');
+      memoryModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        memoryModalContent.classList.remove('scale-95', 'opacity-0');
+        memoryModalContent.classList.add('scale-100', 'opacity-100');
+      });
+    });
+
+    function closeModal() {
+      memoryModalContent.classList.remove('scale-100', 'opacity-100');
+      memoryModalContent.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        memoryModal.classList.add('hidden');
+        memoryModal.classList.remove('flex');
+      }, 220);
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    memoryModal.addEventListener('click', (e) => {
+      if (e.target === memoryModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !memoryModal.classList.contains('hidden')) closeModal();
+    });
+
+    let promiseCursor = 0;
+    const promiseJar = document.getElementById('promiseJar');
+    const pickPromiseBtn = document.getElementById('pickPromiseBtn');
+    const promiseNoteCard = document.getElementById('promiseNoteCard');
+    const promiseIndex = document.getElementById('promiseIndex');
+    const promiseText = document.getElementById('promiseText');
+
+    function pullPromise() {
+      promiseJar.classList.remove('jar-shake');
+      void promiseJar.offsetWidth;
+      promiseJar.classList.add('jar-shake');
+      playSoftChime(4);
+
+      const text = CONFIG.promises[promiseCursor];
+      promiseIndex.textContent = `Promise ${promiseCursor + 1} of ${CONFIG.promises.length}`;
+      promiseText.textContent = `“${text}”`;
+
+      promiseNoteCard.classList.remove('hidden', 'note-pop');
+      void promiseNoteCard.offsetWidth;
+      promiseNoteCard.classList.add('note-pop');
+
+      promiseCursor = (promiseCursor + 1) % CONFIG.promises.length;
+    }
+
+    pickPromiseBtn.addEventListener('click', pullPromise);
+    promiseJar.addEventListener('click', pullPromise);
+
+    const hugBtn = document.getElementById('hugBtn');
+    const hugMessage = document.getElementById('hugMessage');
+    const heartChars = ['♥', '💕', '💖', '💗', '✦'];
+
+    hugBtn.addEventListener('click', () => {
+      const rect = hugBtn.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+
+      playSoftChime(5);
+
+      for (let i = 0; i < 24; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'burst-heart';
+        heart.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.4;
+        const dist = 80 + Math.random() * 140;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 90;
+        const rot = (Math.random() - 0.5) * 60;
+        const dur = 1.1 + Math.random() * 0.7;
+
+        heart.style.left = `${originX}px`;
+        heart.style.top = `${originY}px`;
+        heart.style.fontSize = `${16 + Math.random() * 14}px`;
+        heart.style.color = i % 2 === 0 ? '#D48C9E' : '#C9A86A';
+        heart.style.setProperty('--dx', `${dx}px`);
+        heart.style.setProperty('--dy', `${dy}px`);
+        heart.style.setProperty('--rot', `${rot}deg`);
+        heart.style.setProperty('--dur', `${dur}s`);
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), dur * 1000);
+      }
+
+      hugMessage.classList.remove('opacity-0');
+      hugMessage.classList.add('opacity-100');
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    let audioEnabled = false;
+    let audioCtx = null;
+    const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSoftChime(index = 0) {
+      if (!audioEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(notes[index % notes.length], now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.9);
+    }
+
+    const audioToggle = document.getElementById('audioToggle');
+    const audioIcon = document.getElementById('audioIcon');
+    audioToggle.addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      audioIcon.textContent = audioEnabled ? '🎵' : '🔇';
+      if (audioEnabled) playSoftChime(0);
+    });
+
+    const canvas = document.getElementById('petalsCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function createParticles() {
+      const count = Math.min(34, Math.floor(window.innerWidth / 42));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 2.5 + Math.random() * 5,
+        speedY: 0.25 + Math.random() * 0.45,
+        speedX: (Math.random() - 0.5) * 0.35,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.015,
+        isPetal: Math.random() > 0.38,
+        alpha: 0.22 + Math.random() * 0.35
+      }));
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const p of particles) {
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.angle) * 0.25;
+        p.angle += p.spin;
+
+        if (p.y > height + 20) {
+          p.y = -20;
+          p.x = Math.random() * width;
+        }
+        if (p.x > width + 20) p.x = -20;
+        if (p.x < -20) p.x = width + 20;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        if (p.isPetal) {
+          ctx.fillStyle = `rgba(232, 180, 188, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r * 1.35, p.r * 0.72, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(201, 168, 106, ${p.alpha * 0.85})`;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createParticles();
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      createParticles();
+      animate();
+    };
+  </script>
+</body>
+</html>
